@@ -99,7 +99,7 @@ Python 3.10+, PostgreSQL 16+, Git. Les données sont à télécharger sur Kaggle
 ### 1. Cloner et installer
 
 ```bash
-git clone https://github.com/<TON_PSEUDO>/olist-warehouse.git
+git clone https://github.com/HamzaBz04/olist-warehouse.git
 cd olist-warehouse
 python -m venv venv
 venv\Scripts\activate          # Windows
