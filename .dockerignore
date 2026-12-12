@@ -1,0 +1,8 @@
+venv/
+.git/
+.env
+data/
+logs/
+olist_dbt/
+__pycache__/
+*.pyc

@@ -1,0 +1,19 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+# Installer Git
+RUN apt-get update && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Installer les dépendances dbt
+COPY requirements-dbt.txt .
+
+RUN pip install --no-cache-dir -r requirements-dbt.txt
+
+ENV DBT_PROFILES_DIR=/root/.dbt
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app/olist_dbt
+
+CMD ["dbt", "--help"]

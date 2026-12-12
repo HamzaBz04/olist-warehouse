@@ -1,0 +1,12 @@
+olist_dbt:
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      port: 5432
+      user: "{{ env_var('DB_USER') }}"
+      pass: "{{ env_var('DB_PASSWORD') }}"
+      dbname: olist
+      schema: silver
+      threads: 4
+  target: dev

@@ -1,0 +1,44 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: olist-postgres
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5433:5432"
+    volumes:
+      - olist_data:/var/lib/postgresql/data
+
+  ingestion:
+    image: olist-python:1.0
+    container_name: olist-ingestion
+    depends_on:
+      - postgres
+    env_file:
+      - .env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+    volumes:
+      - ./data:/app/data
+
+  dbt:
+    image: olist-dbt:1.0
+    depends_on:
+      - postgres
+    env_file:
+      - .env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+    volumes:
+      - ./olist_dbt:/app/olist_dbt
+      - ./dbt_profiles:/root/.dbt
+    working_dir: /app/olist_dbt
+
+volumes:
+  olist_data:
+    external: true
